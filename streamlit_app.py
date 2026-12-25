@@ -75,30 +75,52 @@ st.markdown(f"""
         80% {{ transform:translate(400%,200%); }}
         90% {{ transform:translate(200%,300%); }}
     }}
-    .stForm {{ border:0 !important; padding:0 !important; background:transparent !important; }}
-    .stTextInput input {{ min-height:3.2rem; background:{colors['input']}; color:{colors['text']}; border:1px solid {colors['line']}; border-radius:10px; }}
+    .search-intro {{ font:700 1rem 'Trebuchet MS',sans-serif; margin-bottom:.15rem; }}
+    .search-hint {{ color:{colors['muted']}; font-size:.82rem; margin-bottom:.8rem; }}
+    .stForm {{ border:1px solid {colors['line']} !important; border-radius:18px; padding:1rem 1.15rem .65rem !important; background:{colors['panel']} !important; box-shadow:0 12px 34px rgba(0,0,0,.08); }}
+    .stTextInput input {{ min-height:3.3rem; background:{colors['input']}; color:{colors['text']}; border:1px solid {colors['line']}; border-radius:13px; font-size:1rem; }}
     .stTextInput input:focus {{ border-color:{colors['accent']}; box-shadow:0 0 0 1px {colors['accent']}; }}
-    .stFormSubmitButton button {{ min-height:3.2rem; border:0; border-radius:10px; background:{colors['accent']}; color:{colors['button_text']}; font-weight:700; transition:transform .16s ease, filter .16s ease; }}
+    .stFormSubmitButton button {{ min-height:3.3rem; border:0; border-radius:13px; background:{colors['accent']}; color:{colors['button_text']}; font-weight:700; box-shadow:0 7px 18px rgba(190,137,47,.22); transition:transform .16s ease, filter .16s ease; }}
     .stFormSubmitButton button:hover {{ background:{colors['accent']}; color:{colors['button_text']}; filter:brightness(1.08); transform:translateY(-2px); }}
     .stFormSubmitButton button:focus-visible, .stTextInput input:focus-visible, input:focus-visible {{ outline:3px solid {colors['accent']}; outline-offset:3px; }}
     div[data-testid="stRadio"] > label {{ display:none; }}
     div[data-testid="stRadio"] [role="radiogroup"] {{ gap:.5rem; flex-wrap:wrap; }}
-    div[data-testid="stRadio"] label {{ background:{colors['panel']}; border:1px solid {colors['line']}; border-radius:999px; padding:.35rem .8rem; }}
-    div[data-testid="stRadio"] label:has(input:checked) {{ border-color:{colors['accent']}; }}
-    .forecast-note {{ margin-top:1.4rem; padding:1.15rem 1.3rem; border:1px solid {colors['line']}; border-radius:14px; background:{colors['panel']}; color:{colors['muted']}; line-height:1.6; }}
+    div[data-testid="stRadio"] label {{ background:{colors['page']}; border:1px solid {colors['line']}; border-radius:999px; padding:.35rem .8rem; }}
+    div[data-testid="stRadio"] label:has(input:checked) {{ border-color:{colors['accent']}; background:{colors['page']}; }}
+    .loading-row {{ display:flex; align-items:center; gap:.8rem; padding:.9rem 1rem; color:{colors['muted']}; }}
+    .loading-orb {{ display:grid; place-items:center; width:2.75rem; height:2.75rem; flex:none; border-radius:50%; color:{colors['button_text']}; background:radial-gradient(circle at 32% 25%, #fff4c7, {colors['accent']} 55%, #805323); font-size:1.35rem; box-shadow:0 0 0 5px rgba(240,191,98,.12),0 0 24px rgba(240,191,98,.28); animation:orb-pulse 1.35s ease-in-out infinite; }}
+    .loading-title {{ color:{colors['text']}; font-weight:700; }}
+    .loading-copy {{ color:{colors['muted']}; font-size:.82rem; margin-top:.15rem; }}
+    @keyframes orb-pulse {{ 0%,100% {{ transform:scale(.96); box-shadow:0 0 0 4px rgba(240,191,98,.1),0 0 18px rgba(240,191,98,.2); }} 50% {{ transform:scale(1.06); box-shadow:0 0 0 8px rgba(240,191,98,.1),0 0 30px rgba(240,191,98,.4); }} }}
+    [data-testid="stProgress"] [role="progressbar"] > div {{ background:{colors['accent']}; }}
+    .forecast-card {{ margin-top:1.2rem; padding:1.2rem 1.35rem; border:1px solid {colors['line']}; border-radius:17px; background:{colors['panel']}; color:{colors['text']}; }}
+    .forecast-heading {{ font:700 1.15rem 'Trebuchet MS',sans-serif; }}
+    .forecast-subhead {{ color:{colors['muted']}; font-size:.84rem; margin:.2rem 0 .9rem; }}
+    .forecast-counts {{ display:grid; grid-template-columns:repeat(3,1fr); gap:.65rem; padding:.8rem 0 1rem; }}
+    .forecast-count {{ display:flex; flex-direction:column; gap:.15rem; }}
+    .forecast-count strong {{ font:700 clamp(1.55rem,4vw,2.1rem)/1 'Trebuchet MS',sans-serif; color:{colors['text']}; }}
+    .forecast-count span {{ color:{colors['muted']}; font-size:.8rem; }}
+    .probability-grid {{ display:grid; grid-template-columns:repeat(3,1fr); gap:.65rem; border-top:1px solid {colors['line']}; padding-top:.85rem; }}
+    .probability {{ display:flex; flex-direction:column; gap:.3rem; }}
+    .probability-label {{ display:flex; justify-content:space-between; gap:.25rem; font-size:.79rem; color:{colors['muted']}; }}
+    .probability-label strong {{ color:{colors['text']}; }}
+    .prob-track {{ height:5px; overflow:hidden; border-radius:10px; background:{colors['page']}; }}
+    .prob-fill {{ height:100%; border-radius:inherit; background:{colors['accent']}; }}
+    .forecast-caveat {{ color:{colors['muted']}; font-size:.76rem; line-height:1.5; margin:.9rem 0 0; }}
+    .forecast-note {{ margin-top:1rem; padding:.85rem 1rem; border-left:3px solid {colors['accent']}; border-radius:0 12px 12px 0; background:{colors['panel']}; color:{colors['muted']}; line-height:1.55; }}
     .forecast-note strong {{ color:{colors['text']}; }}
-    .sample-note {{ color:{colors['muted']}; font-size:.8rem; margin-top:.9rem; }}
+    .sample-note {{ color:{colors['muted']}; font-size:.78rem; margin-top:.7rem; }}
     [data-testid="stToggle"] label {{ color:{colors['text']}; font-size:.8rem; }}
     [data-testid="stAlert"] {{ border-radius:12px; }}
-    @media (max-width:680px) {{ .block-container {{ padding:1.2rem 1rem 3rem; }} .hero-grid {{ grid-template-columns:1fr; gap:1.25rem; margin-top:1.4rem; }} .board-stage {{ width:min(72vw,270px); justify-self:center; }} .hero-title {{ font-size:clamp(2.65rem,13vw,4rem); }} }}
-    @media (prefers-reduced-motion:reduce) {{ *,*::before,*::after {{ scroll-behavior:auto !important; animation:none !important; transition:none !important; }} .knight-piece {{ transform:translate(300%,200%); }} }}
+    @media (max-width:680px) {{ .block-container {{ padding:1.2rem 1rem 3rem; }} .hero-grid {{ grid-template-columns:1fr; gap:1.25rem; margin-top:1.4rem; }} .board-stage {{ width:min(72vw,270px); justify-self:center; }} .hero-title {{ font-size:clamp(2.65rem,13vw,4rem); }} .stForm {{ padding:.9rem .8rem .5rem !important; }} .forecast-card {{ padding:1rem; }} }}
+    @media (max-width:390px) {{ .forecast-counts,.probability-grid {{ gap:.35rem; }} .forecast-count span,.probability-label {{ font-size:.72rem; }} }}
+    @media (prefers-reduced-motion:reduce) {{ *,*::before,*::after {{ scroll-behavior:auto !important; animation:none !important; transition:none !important; }} .knight-piece {{ transform:translate(300%,200%); }} .loading-orb {{ animation:none !important; }} }}
 </style>
 """, unsafe_allow_html=True)
 
 # ─── Constants ───────────────────────────────────────────────────────────────
 HEADERS = {"User-Agent": "Chess Insights App (github.com/omarrrexe)"}
 
-SESSION_GAP_SECONDS = 45 * 60          # gap that separates two sessions
 MIN_PLIES = 1                          # skip 0-move (auto-aborted) games
 
 LOSS_RESULTS = {"checkmated", "resigned", "timeout", "abandoned", "lose", "ruleviolation"}
@@ -159,9 +181,6 @@ def count_plies(pgn: str) -> int:
     mt = re.sub(r"\b\d+\.*",   " ", mt)  # move numbers (incl. 12...)
     return len(SAN_RE.findall(mt))
 
-def month_key(url: str):
-    m = re.search(r"/(\d{4})/(\d{1,2})$", url)
-    return (int(m.group(1)), int(m.group(2))) if m else None
 
 def http_json(url: str, retries: int = 3):
     """GET with retry/backoff. Returns (data, status)."""
@@ -192,34 +211,36 @@ def check_player(username: str) -> int:
     return status
 
 @st.cache_data(ttl=3600, show_spinner=False)
-def fetch_all_games(username: str, months: int) -> list[dict]:
-    """Fetch games for the last `months` months (0 = all). Cached 1 hour."""
+def fetch_recent_games(username: str, time_class: str, target_games: int = 24) -> list[dict]:
+    """Fetch newest matching monthly archives until there is enough history."""
     data, status = http_json(f"https://api.chess.com/pub/player/{username}/games/archives")
     if status != 200 or not data:
         return []
-    urls = data.get("archives") or []
 
-    if months > 0:  # only fetch archive months inside the window
-        now = datetime.now(timezone.utc)
-        idx = now.year * 12 + (now.month - 1) - months
-        cy, cm = divmod(idx, 12)
-        cutoff = (cy, cm + 1)
-        urls = [u for u in urls if (month_key(u) or cutoff) >= cutoff]
-
+    urls = list(reversed(data.get("archives") or []))[:36]
     if not urls:
         return []
 
-    all_games = []
-    progress = st.progress(0.0, text="Fetching games from Chess.com…")
-    for i, url in enumerate(urls):
-        data, status = http_json(url)
-        if status == 200 and data:
-            all_games.extend(data.get("games") or [])
-        progress.progress((i + 1) / len(urls),
-                          text=f"Fetching… {i+1}/{len(urls)} months")
-        time_mod.sleep(0.05)  # be polite to the API
+    recent_games = []
+    progress = st.progress(0.0, text="Finding your recent games...")
+    for index, url in enumerate(urls):
+        archive, status = http_json(url)
+        if status == 200 and archive:
+            recent_games.extend(
+                game for game in (archive.get("games") or [])
+                if game.get("time_class") == time_class
+                and game.get("rules", "chess") == "chess"
+            )
+        progress.progress(
+            (index + 1) / len(urls),
+            text=f"Checking recent history... {index + 1}/{len(urls)} archives",
+        )
+        if len(recent_games) >= target_games:
+            break
+        time_mod.sleep(0.05)
+
     progress.empty()
-    return all_games
+    return recent_games
 
 # ─── Parse a single game ──────────────────────────────────────────────────────
 def parse_game(game: dict, username: str, tz) -> dict | None:
@@ -255,19 +276,10 @@ def parse_game(game: dict, username: str, tz) -> dict | None:
         "time_class": game.get("time_class", ""),
         "rules": game.get("rules", "chess"),
         "rated": game.get("rated", True),
+        "player_rating": me.get("rating", 0) or 0,
+        "opp_rating": opp.get("rating", 0) or 0,
     }
 
-def tag_sessions(games: list[dict]):
-    """Mark session id, index within session, and prior consecutive losses."""
-    prev_t, sid, sidx, streak = None, 0, 0, 0
-    for g in games:
-        t = g["end_time"]
-        if prev_t is None or t - prev_t > SESSION_GAP_SECONDS:
-            sid += 1; sidx = 1; streak = 0
-        g["sidx"] = sidx
-        g["prior_loss_streak"] = streak
-        streak = streak + 1 if g["lost"] else 0
-        sidx += 1; prev_t = t
 
 def get_games(raw: list, username: str, time_class: str,
               tz_label: str, rated_only: bool) -> list[dict]:
@@ -281,10 +293,90 @@ def get_games(raw: list, username: str, time_class: str,
         if rated_only and not p["rated"]: continue
         games.append(p)
     games.sort(key=lambda g: g["end_time"])
-    tag_sessions(games)
     return games
 
-# Recent form and play-time recommendation
+# Recent form and play-time forecast
+def allocate_counts(probabilities: list[float], total: int) -> list[int]:
+    """Round expected outcomes while keeping their total equal to `total`."""
+    exact = [probability * total for probability in probabilities]
+    counts = [math.floor(value) for value in exact]
+    remainder = total - sum(counts)
+    order = sorted(range(len(exact)), key=lambda i: exact[i] - counts[i], reverse=True)
+    for index in order[:remainder]:
+        counts[index] += 1
+    return counts
+
+
+def build_forecast(games: list[dict], horizon: int = 5) -> dict:
+    """Estimate W/D/L rates for similar opponents from a player's last 20 games."""
+    history = games[-20:]
+    total = len(history)
+    if total < 5:
+        return {}
+
+    wins = sum(game["won"] for game in history)
+    draws = sum(game["drew"] for game in history)
+    losses = total - wins - draws
+    observed_score = prate(history)
+
+    rated_games = []
+    for game in history:
+        try:
+            player_rating = int(game.get("player_rating") or 0)
+            opponent_rating = int(game.get("opp_rating") or 0)
+        except (TypeError, ValueError):
+            continue
+        if player_rating > 0 and opponent_rating > 0:
+            rated_games.append((player_rating, opponent_rating))
+
+    latest_rating = next((player for player, _ in reversed(rated_games)), 0)
+    if len(rated_games) >= 5 and latest_rating:
+        rating_baseline = sum(
+            expected_score(latest_rating, opponent)
+            for _, opponent in rated_games
+        ) / len(rated_games)
+        model_basis = "recent results and ratings against a similar opponent pool"
+    else:
+        rating_baseline = 0.5
+        model_basis = "recent results; rating data was limited"
+
+    # Treat ten rating-baseline games as a conservative prior, then let the
+    # player's recent form increasingly influence the estimate as n grows.
+    prior_games = 10
+    expected_points = (
+        observed_score * total + rating_baseline * prior_games
+    ) / (total + prior_games)
+
+    # Elo estimates points, not wins. Estimate draws from the player's own
+    # history, then split expected points into win/draw/loss probabilities.
+    draw_probability = (draws + 0.5) / (total + 1)
+    draw_probability = min(
+        draw_probability,
+        2 * min(expected_points, 1 - expected_points),
+    )
+    probabilities = [
+        max(0.0, expected_points - draw_probability / 2),
+        draw_probability,
+        max(0.0, 1 - expected_points - draw_probability / 2),
+    ]
+    probability_total = sum(probabilities)
+    probabilities = [probability / probability_total for probability in probabilities]
+
+    return {
+        "games": total,
+        "wins": wins,
+        "draws": draws,
+        "losses": losses,
+        "observed_score": observed_score,
+        "rating_baseline": rating_baseline,
+        "basis": model_basis,
+        "probabilities": allocate_counts(probabilities, 100),
+        "projection": allocate_counts(probabilities, horizon),
+        "horizon": horizon,
+        "rating_games": len(rated_games),
+    }
+
+
 def best_time(games: list[dict]) -> dict:
     blocks = defaultdict(lambda: [0, 0.0])
     for game in games:
@@ -303,18 +395,67 @@ def best_time(games: list[dict]) -> dict:
     return {"hour": hour, "games": count, "score": score / count * 100}
 
 
-def play_recommendation(games: list[dict], now: datetime) -> tuple[str, str]:
-    recent = [game for game in games if game["end_time"] >= now.timestamp() - 7 * 86400]
-    if len(recent) >= 5:
-        score = prate(recent)
-        if score < 0.38:
-            return ("Take a tiny timeout.", "Your last few games look a little cursed. Go touch grass; the pawns will wait.")
-        if score >= 0.58:
-            return ("The board is calling.", "You have been playing well lately. Queue up while the good decisions are still warm.")
-        return ("One game? Why not.", "Your recent form looks steady. Stretch first; dramatic flag-falls are optional.")
-    if games and games[-1]["end_time"] >= now.timestamp() - 45 * 60:
-        return ("You just played. Breathe.", "Take a short break, hydrate, and let that last game leave the building.")
-    return ("Ready when you are.", "Not enough recent games to read your form yet. Play one and I will get a feel for your timing.")
+def play_recommendation(games: list[dict], now: datetime) -> dict:
+    history = games[-20:]
+    total = len(history)
+    if total < 5:
+        return {
+            "action": "play",
+            "headline": "Let’s get a few games on the board.",
+            "advice": f"I found {total} recent game{'s' if total != 1 else ''}. Play a few more in this time control; then I can make a personal forecast instead of guessing.",
+        }
+
+    last_three = history[-3:]
+    recent_streak = (
+        len(last_three) == 3
+        and now.timestamp() - last_three[0]["end_time"] <= 6 * 60 * 60
+    )
+    if recent_streak and all(game["lost"] for game in last_three):
+        return {
+            "action": "wait",
+            "headline": "Pause the queue for 15 minutes.",
+            "advice": "Three losses in a row is a good moment to reset, not chase points. Get away from the screen, then decide if you still want another game.",
+        }
+
+    if total >= 20:
+        earlier_ten, recent_ten = history[-20:-10], history[-10:]
+        earlier_score, recent_score = prate(earlier_ten), prate(recent_ten)
+        change = recent_score - earlier_score
+        if change <= -0.18:
+            return {
+                "action": "wait",
+                "headline": "Call it for now.",
+                "advice": f"Your last 10 scored {recent_score:.0%}, down {abs(change):.0%} from the 10 before. Take a proper break; the next queue can wait.",
+            }
+        if change >= 0.18:
+            return {
+                "action": "play",
+                "headline": "Your form is warming up.",
+                "advice": f"Your last 10 scored {recent_score:.0%}, up {change:.0%} from the 10 before. Play a three-game set, then stop and keep the session tidy.",
+            }
+
+    recent_ten = history[-10:]
+    recent_score = prate(recent_ten)
+    recent_wins = sum(game["won"] for game in recent_ten)
+    recent_draws = sum(game["drew"] for game in recent_ten)
+    if recent_score <= 0.35:
+        return {
+            "action": "wait",
+            "headline": "Give your focus a breather.",
+            "advice": f"Your last {len(recent_ten)} scored {recent_score:.0%} ({recent_wins} wins, {recent_draws} draws). Leave the next game for later and come back fresh.",
+        }
+    if recent_score >= 0.6:
+        return {
+            "action": "play",
+            "headline": "Good time for a short set.",
+            "advice": f"You scored {recent_score:.0%} in your last {len(recent_ten)}. Play up to three games, then take a break before the good form turns into autopilot.",
+        }
+
+    return {
+        "action": "play",
+        "headline": "Play one focused set.",
+        "advice": f"Your last {len(recent_ten)} were mixed: {recent_wins} wins, {recent_draws} draws, and {len(recent_ten) - recent_wins - recent_draws} losses. Queue for two games, then check in with your focus.",
+    }
 
 
 # Main app
@@ -326,17 +467,18 @@ with header_theme:
 
 hero_slot = st.empty()
 with st.form("player_search", clear_on_submit=False):
-    input_col, button_col = st.columns([3.2, 1.3], vertical_alignment="bottom")
+    st.markdown('<div class="search-intro">Who is stepping up?</div><div class="search-hint">Add a Chess.com name or profile link, then choose a time control.</div>', unsafe_allow_html=True)
+    input_col, button_col = st.columns([3, 2], vertical_alignment="bottom")
     with input_col:
         username_input = st.text_input(
             "Chess.com username",
-            placeholder="Your Chess.com username",
+            placeholder="♞  Username or profile link",
             label_visibility="collapsed",
             key="player_input",
         )
     with button_col:
         search = st.form_submit_button(
-            "Check my luck",
+            "🔮 Shake the ball",
             type="primary",
             use_container_width=True,
         )
@@ -363,8 +505,12 @@ if search:
 username = st.session_state.get("player_query")
 time_class = st.session_state.get("player_time_class", "rapid")
 recommendation = None
+forecast = None
 best_window = None
+recent_games = []
 page_error = st.session_state.get("player_query_error")
+loading_slot = st.empty()
+forecast_slot = st.empty()
 
 if username and not page_error:
     try:
@@ -373,6 +519,12 @@ if username and not page_error:
         tz_label = None
     tz_label = tz_label or "UTC"
     player_tz = get_tz(tz_label)
+    loading_slot.markdown(
+        '<div class="loading-row"><span class="loading-orb" aria-hidden="true">♞</span>'
+        '<div><div class="loading-title">Shaking the crystal ball...</div>'
+        f'<div class="loading-copy">Reading your recent {time_class} games and rating field</div></div></div>',
+        unsafe_allow_html=True,
+    )
 
     status = check_player(username)
     if status == 404:
@@ -380,34 +532,36 @@ if username and not page_error:
     elif status != 200:
         page_error = "Chess.com is not answering right now. Try again in a little while."
     else:
-        with st.spinner("The knight is checking the forecast..."):
-            raw_games = fetch_all_games(username, 6)
+        raw_games = fetch_recent_games(username, time_class)
         if not raw_games:
-            page_error = f"No games found for {username} yet. Go make a little chess history, then check back."
+            page_error = f"No {time_class} games found for {username}. Try a different time control."
         else:
             games = get_games(raw_games, username, time_class, tz_label, rated_only=False)
-            if not games:
-                page_error = f"No {time_class} games found in the last six months. Try another game type."
+            recent_games = games[-20:]
+            if not recent_games:
+                page_error = f"No usable {time_class} games found for {username}. Try a different time control."
             else:
-                recommendation = play_recommendation(games, datetime.now(player_tz))
-                best_window = best_time(games)
+                recommendation = play_recommendation(
+                    recent_games, datetime.now(player_tz)
+                )
+                forecast = build_forecast(recent_games)
+                best_window = best_time(recent_games)
+    loading_slot.empty()
 
 if recommendation:
-    headline, copy = recommendation
-    kicker = f"The forecast for @{_html.escape(username)}"
+    headline = recommendation["headline"]
+    copy = recommendation["advice"]
+    kicker = f"Today’s call for @{_html.escape(username)}"
     best_time_html = (
-        f'<div class="forecast-note"><strong>Your sweet spot:</strong> '
-        f'{block_label(best_window["hour"])} local time; '
-        f'{best_window["score"]:.0f}% score in {best_window["games"]} games.</div>'
-        if best_window else
-        '<div class="forecast-note"><strong>Still gathering clues.</strong> '
-        'A few more games will help me find your personal best time.</div>'
+        f'<div class="forecast-note"><strong>Your sharpest window:</strong> '
+        f'{block_label(best_window["hour"])} local time, from {best_window["games"]} games.</div>'
+        if best_window else ""
     )
-    basis_html = f'<div class="sample-note">Based on recent {time_class} games · local time is automatic</div>'
+    basis_html = f'<div class="sample-note">Based on the last {len(recent_games)} {time_class} games.</div>'
 else:
-    headline = "Is it your lucky hour?"
-    copy = "Drop in your Chess.com name. The knight will check your recent form and find when you play sharpest."
-    kicker = "Your personal chess forecast"
+    headline = "What’s the chess forecast?"
+    copy = "Search any Chess.com player. I’ll check their latest games, then turn the pattern into a simple play-or-pause call."
+    kicker = "A little luck, with receipts"
     best_time_html = ""
     basis_html = ""
 
@@ -426,13 +580,45 @@ hero_slot.markdown(
     f'<div class="board-stage" role="img" aria-label="A knight hops through a small chessboard">'
     f'<div class="board-grid">{board_squares}</div>'
     f'<div class="knight-piece" aria-hidden="true">♞</div>'
-    f'<span class="board-note">knight on a little adventure</span>'
+    f'<span class="board-note">a little knight, lots of possibilities</span>'
     f'</div></div>',
     unsafe_allow_html=True,
 )
+
+if forecast:
+    projected_wins, projected_draws, projected_losses = forecast["projection"]
+    win_pct, draw_pct, loss_pct = forecast["probabilities"]
+    probabilities_html = "".join(
+        f'<div class="probability"><div class="probability-label">'
+        f'<span>{label} chance</span><strong>{probability}%</strong></div>'
+        f'<div class="prob-track"><div class="prob-fill" style="width:{probability}%"></div></div></div>'
+        for label, probability in (
+            ("Win", win_pct), ("Draw", draw_pct), ("Loss", loss_pct)
+        )
+    )
+    caveat = (
+        f"Estimate uses {forecast['games']} recent {time_class} games and "
+        f"{forecast['basis']}. Assumes the next opponents are similar; it is not a promise."
+    )
+    forecast_html = (
+        '<div class="forecast-card">'
+        '<div class="forecast-heading">If your next five look like these</div>'
+        f'<div class="forecast-subhead">A personal estimate from your recent game mix</div>'
+        '<div class="forecast-counts">'
+        f'<div class="forecast-count"><strong>{projected_wins}</strong><span>wins</span></div>'
+        f'<div class="forecast-count"><strong>{projected_draws}</strong><span>draws</span></div>'
+        f'<div class="forecast-count"><strong>{projected_losses}</strong><span>losses</span></div>'
+        '</div>'
+        f'<div class="probability-grid">{probabilities_html}</div>'
+        f'<p class="forecast-caveat">{_html.escape(caveat)}</p>'
+        '</div>'
+    )
+    forecast_slot.markdown(forecast_html, unsafe_allow_html=True)
 
 if page_error:
     if st.session_state.get("player_query_error"):
         st.warning(page_error)
     else:
         st.info(page_error)
+elif username and len(recent_games) < 5:
+    st.info(f"Only {len(recent_games)} recent games found. Play a few more in this time control to unlock a useful forecast.")
