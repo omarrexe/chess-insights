@@ -24,33 +24,74 @@ st.set_page_config(
     initial_sidebar_state="collapsed",
 )
 
-st.markdown("""
+light_mode = bool(st.session_state.get("light_mode", False))
+PALETTES = {
+    "dark": {
+        "page": "#14231f", "panel": "#1d332b", "text": "#edf1e5",
+        "muted": "#afbdad", "line": "#3d5948", "tile_a": "#d7e3c7",
+        "tile_b": "#45664f", "accent": "#f0bf62", "button_text": "#1c2c22",
+        "input": "#1d332b",
+    },
+    "light": {
+        "page": "#eaf0e9", "panel": "#f8faf4", "text": "#1d362e",
+        "muted": "#5c7164", "line": "#c8d5c8", "tile_a": "#f2f1df",
+        "tile_b": "#a7c0a7", "accent": "#795016", "button_text": "#f8faf4",
+        "input": "#f8faf4",
+    },
+}
+colors = PALETTES["light" if light_mode else "dark"]
+st.markdown(f"""
 <style>
-    :root { color-scheme: dark; }
-    .stApp { background: #101713; color: #f3f0e5; }
-    .block-container { max-width: 680px; padding: 4rem 1.5rem 3rem; }
-    h1, h2, h3 { color: #f3f0e5; letter-spacing: -0.045em; }
-    .masthead { color: #a5ad9e; font-size: .86rem; letter-spacing: .02em; }
-    .brand-mark { color: #b8d98b; font-size: 1.15rem; margin-right: .45rem; }
-    .hero { margin: 3.2rem 0 2.5rem; }
-    .hero-kicker { color: #b8d98b; font-size: .9rem; margin-bottom: .85rem; }
-    .hero h1 { font-size: clamp(3rem, 10vw, 5rem); line-height: .98; margin: 0; }
-    .hero-copy { color: #b6bdaf; font-size: 1.08rem; line-height: 1.65; margin-top: 1rem; max-width: 34rem; }
-    .time-note { border-top: 1px solid #344238; margin-top: 2rem; padding-top: 1.2rem; color: #c7cebf; font-size: 1rem; }
-    .time-note strong { color: #d9efa9; }
-    .basis { color: #8f9a8c; font-size: .8rem; margin-top: 1.1rem; }
-    .stTextInput input { background: #19231d; border: 1px solid #435247; color: #f3f0e5; border-radius: 8px; min-height: 3.1rem; }
-    .stTextInput input:focus { border-color: #b8d98b; box-shadow: 0 0 0 1px #b8d98b; }
-    .stButton button, .stFormSubmitButton button { min-height: 3.1rem; border-radius: 8px; background: #b8d98b; color: #172017; border: 0; font-weight: 700; }
-    .stButton button:hover, .stFormSubmitButton button:hover { background: #cee9a7; color: #172017; }
-    .stButton button:focus-visible, .stFormSubmitButton button:focus-visible, .stTextInput input:focus-visible { outline: 3px solid #f2d77a; outline-offset: 3px; }
-    div[data-testid="stRadio"] > label { display: none; }
-    div[data-testid="stRadio"] [role="radiogroup"] { gap: .45rem; }
-    div[data-testid="stRadio"] label { background: #19231d; border: 1px solid #344238; border-radius: 6px; padding: .35rem .75rem; }
-    div[data-testid="stRadio"] label:has(input:checked) { border-color: #b8d98b; color: #d9efa9; }
-    div[data-testid="stAlert"] { border-radius: 8px; }
-    @media (max-width: 600px) { .block-container { padding: 2rem 1rem; } .hero { margin: 2.4rem 0 2rem; } }
-    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; transition-duration: .01ms !important; } }
+    :root {{ color-scheme: {'light' if light_mode else 'dark'}; }}
+    .stApp, [data-testid="stAppViewContainer"] {{
+        background: {colors['page']} !important;
+        color: {colors['text']};
+    }}
+    [data-testid="stHeader"] {{ background: transparent; }}
+    .block-container {{ max-width: 900px; padding: 2.2rem 1.5rem 4rem; }}
+    h1, h2, h3, p, label {{ color: {colors['text']}; }}
+    h1, h2, h3 {{ font-family: 'Trebuchet MS', 'Arial Rounded MT Bold', sans-serif; letter-spacing: -.045em; }}
+    .brandmark {{ display:flex; align-items:center; gap:.6rem; padding-top:.4rem; color:{colors['text']}; font:700 1.05rem 'Trebuchet MS',sans-serif; }}
+    .brand-glyph {{ display:grid; place-items:center; width:2rem; height:2rem; border-radius:9px; background:{colors['accent']}; color:{colors['button_text']}; font-size:1.3rem; }}
+    .hero-grid {{ display:grid; grid-template-columns:minmax(0,1.15fr) minmax(240px,.85fr); align-items:center; gap:2rem; margin:2rem 0 1.6rem; }}
+    .hero-copy {{ color:{colors['muted']}; font-size:1.05rem; line-height:1.65; max-width:35rem; margin-top:.9rem; }}
+    .hero-kicker {{ color:{colors['accent']}; font-size:.9rem; margin-bottom:.7rem; }}
+    .hero-title {{ color:{colors['text']}; font:700 clamp(2.7rem,7vw,4.65rem)/.98 'Trebuchet MS','Arial Rounded MT Bold',sans-serif; letter-spacing:-.065em; margin:0; }}
+    .board-stage {{ position:relative; box-sizing:border-box; width:min(100%,300px); aspect-ratio:1; justify-self:end; border:1px solid {colors['line']}; border-radius:19px; background:{colors['panel']}; box-shadow:0 18px 45px rgba(0,0,0,.12); }}
+    .board-grid {{ display:grid; grid-template-columns:repeat(5,1fr); grid-template-rows:repeat(5,1fr); width:100%; height:100%; overflow:hidden; border-radius:17px; }}
+    .board-square {{ background:{colors['tile_a']}; }}
+    .board-square.dark {{ background:{colors['tile_b']}; }}
+    .knight-piece {{ position:absolute; left:0; top:0; width:20%; height:20%; display:grid; place-items:center; color:{colors['accent']}; font-size:clamp(2.2rem,7vw,3.5rem); line-height:1; filter:drop-shadow(0 5px 4px rgba(0,0,0,.22)); animation:knight-tour 12s ease-in-out infinite; will-change:transform; }}
+    .board-note {{ position:absolute; bottom:-1.6rem; right:.2rem; color:{colors['muted']}; font-size:.72rem; }}
+    @keyframes knight-tour {{
+        0%,100% {{ transform:translate(0,400%); }}
+        10% {{ transform:translate(100%,200%); }}
+        20% {{ transform:translate(300%,300%); }}
+        30% {{ transform:translate(400%,100%); }}
+        40% {{ transform:translate(200%,0); }}
+        50% {{ transform:translate(0,100%); }}
+        60% {{ transform:translate(100%,300%); }}
+        70% {{ transform:translate(300%,400%); }}
+        80% {{ transform:translate(400%,200%); }}
+        90% {{ transform:translate(200%,300%); }}
+    }}
+    .stForm {{ border:0 !important; padding:0 !important; background:transparent !important; }}
+    .stTextInput input {{ min-height:3.2rem; background:{colors['input']}; color:{colors['text']}; border:1px solid {colors['line']}; border-radius:10px; }}
+    .stTextInput input:focus {{ border-color:{colors['accent']}; box-shadow:0 0 0 1px {colors['accent']}; }}
+    .stFormSubmitButton button {{ min-height:3.2rem; border:0; border-radius:10px; background:{colors['accent']}; color:{colors['button_text']}; font-weight:700; transition:transform .16s ease, filter .16s ease; }}
+    .stFormSubmitButton button:hover {{ background:{colors['accent']}; color:{colors['button_text']}; filter:brightness(1.08); transform:translateY(-2px); }}
+    .stFormSubmitButton button:focus-visible, .stTextInput input:focus-visible, input:focus-visible {{ outline:3px solid {colors['accent']}; outline-offset:3px; }}
+    div[data-testid="stRadio"] > label {{ display:none; }}
+    div[data-testid="stRadio"] [role="radiogroup"] {{ gap:.5rem; flex-wrap:wrap; }}
+    div[data-testid="stRadio"] label {{ background:{colors['panel']}; border:1px solid {colors['line']}; border-radius:999px; padding:.35rem .8rem; }}
+    div[data-testid="stRadio"] label:has(input:checked) {{ border-color:{colors['accent']}; }}
+    .forecast-note {{ margin-top:1.4rem; padding:1.15rem 1.3rem; border:1px solid {colors['line']}; border-radius:14px; background:{colors['panel']}; color:{colors['muted']}; line-height:1.6; }}
+    .forecast-note strong {{ color:{colors['text']}; }}
+    .sample-note {{ color:{colors['muted']}; font-size:.8rem; margin-top:.9rem; }}
+    [data-testid="stToggle"] label {{ color:{colors['text']}; font-size:.8rem; }}
+    [data-testid="stAlert"] {{ border-radius:12px; }}
+    @media (max-width:680px) {{ .block-container {{ padding:1.2rem 1rem 3rem; }} .hero-grid {{ grid-template-columns:1fr; gap:1.25rem; margin-top:1.4rem; }} .board-stage {{ width:min(72vw,270px); justify-self:center; }} .hero-title {{ font-size:clamp(2.65rem,13vw,4rem); }} }}
+    @media (prefers-reduced-motion:reduce) {{ *,*::before,*::after {{ scroll-behavior:auto !important; animation:none !important; transition:none !important; }} .knight-piece {{ transform:translate(300%,200%); }} }}
 </style>
 """, unsafe_allow_html=True)
 
@@ -277,62 +318,121 @@ def play_recommendation(games: list[dict], now: datetime) -> tuple[str, str]:
 
 
 # Main app
-st.markdown('<div class="masthead"><span class="brand-mark">&#9823;</span>Chess, with better timing</div>', unsafe_allow_html=True)
-st.markdown('<div class="hero"><div class="hero-kicker">A quick check before you queue</div><h1>Play now?</h1><div class="hero-copy">One honest answer from your recent games. No charts, no opening lectures, no post-game courtroom.</div></div>', unsafe_allow_html=True)
+header_brand, header_theme = st.columns([3, 2])
+with header_brand:
+    st.markdown('<div class="brandmark"><span class="brand-glyph">♞</span><span>Chess weather</span></div>', unsafe_allow_html=True)
+with header_theme:
+    st.toggle("Light / dark", key="light_mode")
 
+hero_slot = st.empty()
 with st.form("player_search", clear_on_submit=False):
-    username_input = st.text_input("Chess.com player", placeholder="Enter a Chess.com username", label_visibility="collapsed")
-    search = st.form_submit_button("Check my timing", type="primary", use_container_width=True)
-
-if not search:
-    st.markdown('<div class="time-note">Find out whether your next game should be <strong>chess</strong> or <strong>a nap</strong>.</div>', unsafe_allow_html=True)
-    st.stop()
-
-time_class = st.radio("Game type", ["rapid", "blitz", "bullet", "daily"], index=0, horizontal=True, label_visibility="collapsed")
-username = clean_username(username_input)
-if not username:
-    st.error("That username does not look right. Use 3 to 25 letters, numbers, underscores, or hyphens.")
-    st.stop()
-
-try:
-    tz_label = st.context.timezone
-except Exception:
-    tz_label = None
-if not tz_label:
-    tz_label = "UTC"
-player_tz = get_tz(tz_label)
-
-status = check_player(username)
-if status == 404:
-    st.error(f"Could not find **{username}** on Chess.com. Check the spelling and try again.")
-    st.stop()
-if status != 200:
-    st.error("Chess.com is not answering right now. Try again in a little while.")
-    st.stop()
-
-with st.spinner("Checking your recent games..."):
-    raw_games = fetch_all_games(username, 6)
-if not raw_games:
-    st.info(f"No games found for **{username}** yet. Go make a little chess history, then check back.")
-    st.stop()
-
-games = get_games(raw_games, username, time_class, tz_label, rated_only=False)
-if not games:
-    st.info(f"No {time_class} games found for **{username}** in the last six months. Try another game type.")
-    st.stop()
-
-now = datetime.now(player_tz)
-headline, copy = play_recommendation(games, now)
-time_advice = best_time(games)
-st.markdown(f'<div class="hero"><div class="hero-kicker">For @{_html.escape(username)}</div><h1>{_html.escape(headline)}</h1><div class="hero-copy">{_html.escape(copy)}</div></div>', unsafe_allow_html=True)
-if time_advice:
-    hour = time_advice["hour"]
-    st.markdown(
-        f'<div class="time-note">Your best window so far: <strong>{block_label(hour)}</strong> local time. '
-        f'You scored {time_advice["score"]:.0f}% across {time_advice["games"]} games. '
-        f'That is your personal sweet spot, not a chess prophecy.</div>',
-        unsafe_allow_html=True,
+    input_col, button_col = st.columns([3.2, 1.3], vertical_alignment="bottom")
+    with input_col:
+        username_input = st.text_input(
+            "Chess.com username",
+            placeholder="Your Chess.com username",
+            label_visibility="collapsed",
+            key="player_input",
+        )
+    with button_col:
+        search = st.form_submit_button(
+            "Check my luck",
+            type="primary",
+            use_container_width=True,
+        )
+    selected_time_class = st.radio(
+        "Game type",
+        ["rapid", "blitz", "bullet", "daily"],
+        index=0,
+        horizontal=True,
+        label_visibility="collapsed",
+        key="game_type_input",
     )
+
+if search:
+    cleaned_username = clean_username(username_input)
+    if cleaned_username:
+        st.session_state["player_query"] = cleaned_username
+        st.session_state["player_time_class"] = selected_time_class
+        st.session_state.pop("player_query_error", None)
+    else:
+        st.session_state["player_query_error"] = (
+            "That username looks off. Try 3–25 letters, numbers, underscores, or hyphens."
+        )
+
+username = st.session_state.get("player_query")
+time_class = st.session_state.get("player_time_class", "rapid")
+recommendation = None
+best_window = None
+page_error = st.session_state.get("player_query_error")
+
+if username and not page_error:
+    try:
+        tz_label = st.context.timezone
+    except (AttributeError, RuntimeError):
+        tz_label = None
+    tz_label = tz_label or "UTC"
+    player_tz = get_tz(tz_label)
+
+    status = check_player(username)
+    if status == 404:
+        page_error = f"Could not find {username} on Chess.com. Check the spelling and try again."
+    elif status != 200:
+        page_error = "Chess.com is not answering right now. Try again in a little while."
+    else:
+        with st.spinner("The knight is checking the forecast..."):
+            raw_games = fetch_all_games(username, 6)
+        if not raw_games:
+            page_error = f"No games found for {username} yet. Go make a little chess history, then check back."
+        else:
+            games = get_games(raw_games, username, time_class, tz_label, rated_only=False)
+            if not games:
+                page_error = f"No {time_class} games found in the last six months. Try another game type."
+            else:
+                recommendation = play_recommendation(games, datetime.now(player_tz))
+                best_window = best_time(games)
+
+if recommendation:
+    headline, copy = recommendation
+    kicker = f"The forecast for @{_html.escape(username)}"
+    best_time_html = (
+        f'<div class="forecast-note"><strong>Your sweet spot:</strong> '
+        f'{block_label(best_window["hour"])} local time; '
+        f'{best_window["score"]:.0f}% score in {best_window["games"]} games.</div>'
+        if best_window else
+        '<div class="forecast-note"><strong>Still gathering clues.</strong> '
+        'A few more games will help me find your personal best time.</div>'
+    )
+    basis_html = f'<div class="sample-note">Based on recent {time_class} games · local time is automatic</div>'
 else:
-    st.markdown('<div class="time-note">I need a few more games in the same time window before I can call your best time. For now, trust your coffee.</div>', unsafe_allow_html=True)
-st.markdown(f'<div class="basis">Based on your recent {time_class} games; local time detected automatically</div>', unsafe_allow_html=True)
+    headline = "Is it your lucky hour?"
+    copy = "Drop in your Chess.com name. The knight will check your recent form and find when you play sharpest."
+    kicker = "Your personal chess forecast"
+    best_time_html = ""
+    basis_html = ""
+
+board_squares = "".join(
+    f'<span class="board-square{" dark" if (row + col) % 2 else ""}'
+    f'" aria-hidden="true"></span>'
+    for row in range(5)
+    for col in range(5)
+)
+hero_slot.markdown(
+    f'<div class="hero-grid">'
+    f'<div><div class="hero-kicker">{kicker}</div>'
+    f'<h1 class="hero-title">{_html.escape(headline)}</h1>'
+    f'<p class="hero-copy">{_html.escape(copy)}</p>'
+    f'{best_time_html}{basis_html}</div>'
+    f'<div class="board-stage" role="img" aria-label="A knight hops through a small chessboard">'
+    f'<div class="board-grid">{board_squares}</div>'
+    f'<div class="knight-piece" aria-hidden="true">♞</div>'
+    f'<span class="board-note">knight on a little adventure</span>'
+    f'</div></div>',
+    unsafe_allow_html=True,
+)
+
+if page_error:
+    if st.session_state.get("player_query_error"):
+        st.warning(page_error)
+    else:
+        st.info(page_error)
